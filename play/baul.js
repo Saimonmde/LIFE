@@ -362,11 +362,19 @@
     const pase = enCofre
       ? '<p class="baul-verbo">' + verbo + '</p><div class="baul-montos">' + botonesHtml + '<input id="baul-monto" inputmode="decimal" value="' + esc(montoTexto) + '" aria-label="Cantidad X" placeholder="1"></div>'
       : '<p class="baul-aviso">Puedes ver el saldo. Para guardar o sacar, acércate al baúl, al banco o a tu casa.</p>';
+    const esJoya = sel.kind === 'smc' || sel.id === 'smc' || sel.id === 'simoncoin' || sel.id === 'moneda_oro';
+    const ico = esJoya
+      ? '<div class="simon-joya" data-simon-joya aria-label="Moneda Simon Jewels. Arrastra para girarla."></div>'
+      : '<div class="ficha-ico" aria-hidden="true">' + dibujo(sel.id) + '</div>';
+    const leyenda = esJoya
+      ? '<p class="joya-leyenda">Moneda física de 12 quilates. 100 g = 50 g de oro + 30 g de cobre + 20 g de plata. Simulación educativa. No es dinero real, no se vende y no tiene valor de canje.</p>'
+      : '';
     return '<div id="baul-ficha" class="baul-ficha"><div class="baul-carta" role="dialog" aria-labelledby="baul-ficha-nombre">'
       + '<button type="button" class="x" id="baul-ficha-x" aria-label="Cerrar">✕</button>'
-      + '<div class="ficha-ico" aria-hidden="true">' + dibujo(sel.id) + '</div>'
+      + ico
       + '<h3 id="baul-ficha-nombre">' + esc(info.nombre) + '</h3>'
       + '<p class="baul-desc">' + esc(info.texto) + '</p>'
+      + leyenda
       + '<p class="baul-cantidades">Encima: ' + esc(encimaTxt) + ' · Baúl: ' + esc(baulTxt) + '</p>'
       + pase
       + botarHtml
@@ -464,6 +472,7 @@
       if (window.Objeto && Objeto.canjear) Objeto.canjear(canje.dataset.item, qty);
     });
     sacarFicha();
+    if (window.SimonJoya) SimonJoya.scan();
     const montos = (ficha || root).querySelectorAll('.baul-montos [data-cant]');
     montos.forEach((button) => {
       button.addEventListener('click', (event) => {

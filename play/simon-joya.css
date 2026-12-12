@@ -1,0 +1,32 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Visor de la moneda Simon Jewels. El arrastre no desplaza la página. */
+
+.simon-joya {
+  width: 100%;
+  height: 168px;
+  margin: 8px 0;
+  border-radius: 14px;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  background: radial-gradient(circle at 50% 38%, #4a3824 0%, #140e0a 72%);
+  box-shadow: inset 0 0 0 1px #e7c27a55;
+}
+.simon-joya:active { cursor: grabbing; }
+.simon-joya canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+.joya-leyenda {
+  margin: 0 0 8px;
+  color: #d9c49a;
+  font: 13px/1.35 var(--sans, system-ui, sans-serif);
+}
+#baul-ficha .simon-joya { height: 180px; }
+html.movil .simon-joya,
+html.movil #baul-ficha .simon-joya {
+  height: 148px;
+}
+html.movil .joya-leyenda { font-size: 14px; }

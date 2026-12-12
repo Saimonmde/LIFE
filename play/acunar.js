@@ -90,16 +90,18 @@
       '<header><h2>Acuñar</h2><button type="button" class="x" id="acunar-x" aria-label="Cerrar">✕</button></header>',
       '<section id="acunar-joyas" aria-label="Receta de 1 Simoncoin">',
       '<h3>1 Simoncoin</h3>',
+      '<div class="simon-joya" data-simon-joya aria-label="Moneda Simon Jewels. Arrastra para girarla."></div>',
       '<div class="joyas-fila">',
-      '<figure><img src="../graphics/mining/mineral_oro.svg" alt=""><b>5</b><small>oro</small></figure>',
-      '<figure><img src="../graphics/mining/mineral_cobre.svg" alt=""><b>3</b><small>cobre</small></figure>',
-      '<figure><img src="../graphics/mining/mineral_plata.svg" alt=""><b>2</b><small>plata</small></figure>',
+      '<figure data-mineral="mineral_oro"><img src="../graphics/mining/mineral_oro.svg" alt="Oro"><b><span class="joya-have">0</span>/5</b><small>oro</small></figure>',
+      '<figure data-mineral="mineral_cobre"><img src="../graphics/mining/mineral_cobre.svg" alt="Cobre"><b><span class="joya-have">0</span>/3</b><small>cobre</small></figure>',
+      '<figure data-mineral="mineral_plata"><img src="../graphics/mining/mineral_plata.svg" alt="Plata"><b><span class="joya-have">0</span>/2</b><small>plata</small></figure>',
       '<span class="flecha" aria-hidden="true">→</span>',
       '<figure class="resultado"><b>1,00</b><small>SMC</small></figure>',
       '</div>',
       '<p id="acunar-joyas-falta"></p>',
-      '<button type="button" class="grande" id="acunar-joyas-ok">Acuñar</button>',
+      '<button type="button" class="grande" id="acunar-joyas-ok" disabled>Acuñar</button>',
       '<p class="joyas-nota">Inspirada en la moneda Simon Jewels · 100 g · 12K (50 oro · 30 cobre · 20 plata)</p>',
+      '<p class="joya-leyenda">Moneda física de 12 quilates. 100 g = 50 g de oro + 30 g de cobre + 20 g de plata. Simulación educativa. No es dinero real, no se vende y no tiene valor de canje.</p>',
       '</section>',
       '<div class="metales" role="tablist">',
       '<button type="button" data-coin="simoncoin">Oro</button>',
@@ -190,6 +192,8 @@
     const falta = [];
     JOYAS.forEach((row) => {
       const have = count(row[0]);
+      const marca = document.querySelector('#acunar-joyas figure[data-mineral="' + row[0] + '"] .joya-have');
+      if (marca) marca.textContent = String(have);
       if (have < row[1]) falta.push((row[1] - have) + ' de ' + row[2]);
     });
     const aqui = enMina();
@@ -205,6 +209,7 @@
     if (el && !busy) el.textContent = texto;
     const boton = $('#acunar-joyas-ok');
     if (boton) boton.disabled = busy || !aqui || falta.length > 0 || (hoy != null && hoy < 1);
+    if (window.SimonJoya) SimonJoya.scan();
   }
   function enviarJoyas() {
     const S = window.__ELJARDIN;
